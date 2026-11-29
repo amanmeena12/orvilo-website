@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-theme="void">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ORVILO — Software. Intelligence. Creativity.</title>
+    <meta
+      name="description"
+      content="Technology That Moves Businesses Forward. ORVILO — Software. Intelligence. Creativity."
+    />
+    <meta name="theme-color" content="#07080A" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('orvilo-theme');
+          var theme =
+            saved === 'void' || saved === 'chrome' || saved === 'solar'
+              ? saved
+              : window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'chrome'
+                : 'void';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute(
+              'content',
+              theme === 'chrome' ? '#E9ECEF' : theme === 'solar' ? '#0C0907' : '#07080A'
+            );
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

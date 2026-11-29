@@ -1,0 +1,132 @@
+/* ==========================================================================
+   ORVILO — SPATIAL OS 3-THEME TOKEN SYSTEM (/styles/themes.css)
+   Themes: "void" (default dark), "chrome" (silver clean-lab light), "solar" (warm amber dark)
+   Every surface, HUD line, accent, status badge, and WebGL color reads ONLY from these tokens.
+   ========================================================================== */
+
+:root,
+html[data-theme='void'] {
+  color-scheme: dark;
+
+  --bg: #07080a;
+  --surface: #0f1115;
+  --surface-2: #171a20;
+  --header-bg: rgba(7, 8, 10, 0.8);
+
+  --ink: #f2f4f0;
+  --muted: #8c93a0;
+  --line: rgba(242, 244, 240, 0.1);
+  --line-strong: rgba(242, 244, 240, 0.24);
+
+  --accent: #c6ff3d;
+  --accent-text: #c6ff3d;
+  --accent-ink: #07080a;
+  --accent-2: #ff5a36;
+  --accent-3: #7ae7ff;
+
+  --hud: rgba(198, 255, 61, 0.55);
+  --shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9);
+  --radius: 6px;
+
+  /* Logo Plate & Device Frame Tokens */
+  --logo-plate: #f4f6f8;
+  --logo-ink: #0b0d10;
+  --beam-alpha: 0.11;
+
+  /* Product Status Pill Tokens */
+  --status-live: #4ade80;
+  --status-live-bg: rgba(74, 222, 128, 0.12);
+  --status-preview: #fbbf24;
+  --status-preview-bg: rgba(251, 191, 36, 0.12);
+  --status-github: #a1a8b5;
+  --status-github-bg: rgba(161, 168, 181, 0.12);
+
+  /* WebGL Field Uniform Tokens (read dynamically via getComputedStyle) */
+  --gl-bg: #07080a;
+  --gl-grid: #243038;
+  --gl-accent: #c6ff3d;
+  --gl-secondary: #7ae7ff;
+  --gl-station: #ff5a36;
+}
+
+html[data-theme='chrome'] {
+  color-scheme: light;
+
+  --bg: #e9ecef;
+  --surface: #f4f6f8;
+  --surface-2: #dde2e7;
+  --header-bg: rgba(233, 236, 239, 0.8);
+
+  --ink: #0b0d10;
+  --muted: #5b636e;
+  --line: rgba(11, 13, 16, 0.12);
+  --line-strong: rgba(11, 13, 16, 0.28);
+
+  --accent: #ff4b1f;
+  --accent-text: #b82c09; /* >= 5.5:1 WCAG AA small text on Chrome surfaces */
+  --accent-ink: #ffffff;
+  --accent-2: #0b0d10;
+  --accent-3: #2ab39b;
+
+  --hud: rgba(11, 13, 16, 0.5);
+  --shadow: 0 1px 2px rgba(11, 13, 16, 0.08), 0 30px 60px -30px rgba(11, 13, 16, 0.35);
+  --radius: 6px;
+
+  --logo-plate: #ffffff;
+  --logo-ink: #0b0d10;
+  --beam-alpha: 0;
+
+  --status-live: #15803d;
+  --status-live-bg: rgba(21, 128, 61, 0.12);
+  --status-preview: #b45309;
+  --status-preview-bg: rgba(180, 83, 9, 0.12);
+  --status-github: #3f4752;
+  --status-github-bg: rgba(63, 71, 82, 0.12);
+
+  --gl-bg: #e9ecef;
+  --gl-grid: #adb5bd;
+  --gl-accent: #ff4b1f;
+  --gl-secondary: #2ab39b;
+  --gl-station: #0b0d10;
+}
+
+html[data-theme='solar'] {
+  color-scheme: dark;
+
+  --bg: #0c0907;
+  --surface: #15100c;
+  --surface-2: #1f1812;
+  --header-bg: rgba(12, 9, 7, 0.8);
+
+  --ink: #fbf1e3;
+  --muted: #a8998a;
+  --line: rgba(251, 241, 227, 0.1);
+  --line-strong: rgba(251, 241, 227, 0.24);
+
+  --accent: #ffb020;
+  --accent-text: #ffb020;
+  --accent-ink: #0c0907;
+  --accent-2: #ff6b3d;
+  --accent-3: #f6e7c8;
+
+  --hud: rgba(255, 176, 32, 0.55);
+  --shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9);
+  --radius: 6px;
+
+  --logo-plate: #faf4eb;
+  --logo-ink: #0c0907;
+  --beam-alpha: 0.11;
+
+  --status-live: #4ade80;
+  --status-live-bg: rgba(74, 222, 128, 0.12);
+  --status-preview: #ffb020;
+  --status-preview-bg: rgba(255, 176, 32, 0.12);
+  --status-github: #b5a79a;
+  --status-github-bg: rgba(181, 167, 154, 0.12);
+
+  --gl-bg: #0c0907;
+  --gl-grid: #3b2d22;
+  --gl-accent: #ffb020;
+  --gl-secondary: #ff6b3d;
+  --gl-station: #f6e7c8;
+}
