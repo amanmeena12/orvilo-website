@@ -99,7 +99,7 @@ export const ContactForm: React.FC = () => {
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ name: name.trim(), email: email.trim(), subject, message: message.trim() }),
+        body: JSON.stringify({ name: name.trim(), email: email.trim(), subject, message: message.trim(), website: honeypot }),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setStatusMessage({
