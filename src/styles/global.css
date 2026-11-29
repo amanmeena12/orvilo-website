@@ -1,0 +1,376 @@
+/* ==========================================================================
+   ORVILO — SPATIAL OS BASE STYLES (/styles/global.css)
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg);
+  color: var(--ink);
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius);
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 16px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+.section-pad {
+  padding-block: var(--section-pad);
+}
+
+/* Spatial Typography */
+.font-mono,
+.hud-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.45;
+}
+
+.display-title {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: var(--unbounded-wght, 560);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin: 0;
+  transition: font-weight 0.35s var(--ease-expo);
+}
+
+.display-title .emphasis {
+  font-weight: 900;
+  color: var(--accent-text);
+  position: relative;
+  display: inline-block;
+}
+
+.h1-title {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.h2-title {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+/* Surfaces & Section Alternation */
+.spatial-layer {
+  position: relative;
+  z-index: var(--z-content);
+}
+
+.surface-bg {
+  background-color: var(--bg);
+}
+.surface-1 {
+  background-color: var(--surface);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.surface-2 {
+  background-color: var(--surface-2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.surface-translucent {
+  background-color: color-mix(in srgb, var(--bg) 72%, transparent);
+}
+
+/* Spatial Card & Bracketed Module Panels */
+.os-panel {
+  position: relative;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: border-color 0.25s var(--ease-expo), transform 0.35s var(--ease-expo);
+}
+
+.os-panel:hover {
+  border-color: var(--line-strong);
+}
+
+.bracket-box {
+  position: relative;
+}
+.bracket-box::before,
+.bracket-box::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  border-color: var(--accent);
+  opacity: 0;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.bracket-box::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--accent);
+  border-left: 2px solid var(--accent);
+  transform: translate(3px, 3px);
+}
+.bracket-box::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
+  transform: translate(-3px, -3px);
+}
+.bracket-box:hover::before,
+.bracket-box:hover::after,
+.bracket-box:focus-visible::before,
+.bracket-box:focus-visible::after {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Neutral Logo Plate (protects authentic logos across Void / Chrome / Solar) */
+.logo-plate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--logo-plate);
+  color: var(--logo-ink);
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+}
+
+/* Spatial OS Rectangular Action Buttons (52px height, 6px radius, scanline hover sweep) */
+.os-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 52px;
+  padding: 0 1.4rem;
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.os-btn--primary {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.os-btn--outline {
+  background-color: var(--surface);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.os-btn--outline:hover {
+  border-color: var(--accent);
+}
+
+.os-btn--compact {
+  min-height: 38px;
+  padding: 0 0.95rem;
+}
+
+.os-btn__arrow {
+  display: inline-flex;
+  transition: transform 0.24s var(--ease-expo);
+}
+.os-btn:hover .os-btn__arrow {
+  transform: translateX(4px);
+}
+
+/* Single hairline sweep across button on hover */
+.os-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  left: -40px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-18deg);
+  pointer-events: none;
+}
+.os-btn:hover::after {
+  animation: osScanSweep 0.55s var(--ease-expo) forwards;
+}
+
+@keyframes osScanSweep {
+  0% { left: -40px; opacity: 0; }
+  20% { opacity: 0.9; }
+  100% { left: calc(100% + 40px); opacity: 0; }
+}
+
+/* Load-time subtle light sweep across display accent */
+@keyframes heroTextSweep {
+  0% { filter: brightness(0.95); }
+  50% { filter: brightness(1.15); }
+  100% { filter: brightness(1); }
+}
+
+/* Subtle blinking caret */
+@keyframes caretBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.caret-blink {
+  display: inline-block;
+  width: 0.55ch;
+  height: 0.85em;
+  margin-left: 0.15em;
+  vertical-align: -0.06em;
+  background-color: var(--accent);
+  animation: caretBlink 1s steps(1, end) infinite;
+}
+
+/* Adaptive dark-theme light cone (no neon bloom; 11% radial illumination) */
+.spatial-spotlight {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-spotlight);
+  background: radial-gradient(
+    440px circle at var(--spot-x, 50vw) var(--spot-y, 50vh),
+    color-mix(in srgb, var(--accent) calc(var(--beam-alpha, 0.11) * 100%), transparent),
+    transparent 70%
+  );
+}
+
+/* Desktop Precision Crosshair Reticle Cursor */
+.spatial-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  mix-blend-mode: difference;
+  color: #ffffff;
+  will-change: transform;
+}
+
+html.has-spatial-cursor body,
+html.has-spatial-cursor a,
+html.has-spatial-cursor button {
+  cursor: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+html[data-reduce-motion='1'] *,
+html[data-reduce-motion='1'] *::before,
+html[data-reduce-motion='1'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

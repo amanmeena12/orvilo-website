@@ -1,0 +1,31 @@
+/* ==========================================================================
+   ORVILO — SPATIAL OS LAYOUT, TYPE & ELEVATION TOKENS (/styles/tokens.css)
+   ========================================================================== */
+
+:root {
+  --font-display: 'Unbounded Variable', 'Unbounded', system-ui, -apple-system, sans-serif;
+  --font-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-display: clamp(2.6rem, 7.2vw, 8.5rem);
+  --text-h1: clamp(2.1rem, 4.8vw, 4.6rem);
+  --text-h2: clamp(1.5rem, 3vw, 2.75rem);
+  --text-body: clamp(1rem, 0.35vw + 0.96rem, 1.125rem);
+  --text-mono: 11.5px;
+
+  --container-max: 1380px;
+  --container-pad: clamp(1.25rem, 4vw, 3.5rem);
+  --section-pad: clamp(4.5rem, 9vw, 8rem);
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-cinematic: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --z-field: 1;
+  --z-content: 10;
+  --z-spotlight: 15;
+  --z-hud: 40;
+  --z-header: 60;
+  --z-palette: 120;
+  --z-curtain: 140;
+  --z-cursor: 160;
+}

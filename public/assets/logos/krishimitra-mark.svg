@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="50%" stop-color="#1b6a3e"/>
+      <stop offset="100%" stop-color="#0e3a24"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <!-- Background Badge -->
+  <rect width="64" height="64" rx="14" fill="#0d2b1d"/>
+  
+  <!-- Outer Shield Ring -->
+  <rect x="4" y="4" width="56" height="56" rx="10" fill="none" stroke="#24884f" stroke-width="2" opacity="0.6"/>
+
+  <!-- Wheat / Plant Stem -->
+  <path d="M32 52 C32 40 32 20 32 14" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+  
+  <!-- Left Leaves / Wheat Grains -->
+  <path d="M32 38 C24 36 20 28 22 22 C28 22 32 30 32 38 Z" fill="url(#leafGrad)"/>
+  <path d="M32 26 C26 24 22 18 24 14 C28 14 32 20 32 26 Z" fill="url(#goldGrad)"/>
+  
+  <!-- Right Leaves / Wheat Grains -->
+  <path d="M32 34 C40 32 44 24 42 18 C36 18 32 26 32 34 Z" fill="url(#leafGrad)"/>
+  <path d="M32 22 C38 20 42 14 40 10 C36 10 32 16 32 22 Z" fill="url(#goldGrad)"/>
+
+  <!-- Top Crown Grain -->
+  <ellipse cx="32" cy="12" rx="3" ry="5" fill="#fbbf24"/>
+</svg>

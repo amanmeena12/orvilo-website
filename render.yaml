@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: orvilo-contact-api
+    runtime: node
+    plan: free
+    buildCommand: npm install --no-audit --no-fund && npm run build
+    startCommand: npm run start:api
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: SMTP_USER
+        value: orvilo.officialteam@gmail.com
+      - key: SMTP_APP_PASSWORD
+        sync: false
+      - key: CONTACT_TO
+        value: orvilo.officialteam@gmail.com
+      - key: ALLOWED_ORIGINS
+        sync: false
